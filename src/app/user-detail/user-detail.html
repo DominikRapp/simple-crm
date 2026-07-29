@@ -1,0 +1,61 @@
+<mat-card class="user-detail-card">
+    <mat-card-content class="user-card-header">
+
+        <button matIconButton class="icon-edit" [matMenuTriggerFor]="userMenu">
+            <mat-icon>more_vert</mat-icon>
+        </button>
+
+        <mat-menu #userMenu="matMenu">
+            <button mat-menu-item (click)="editUserDetail()">
+                <span class="menu-edit">Edit</span>
+            </button>
+        </mat-menu>
+
+        <img src="assets/profile/profile.png" alt="Profile Picture">
+
+        <div class="user-header">
+            @if (user$ | async; as user) {
+            <h2>
+                {{ user.firstName }} {{ user.lastName }}
+            </h2>
+
+            <p>
+                {{ user.email || '—' }}
+            </p>
+            }
+        </div>
+
+    </mat-card-content>
+</mat-card>
+
+
+<mat-card>
+    <mat-card-content class="user-content">
+
+        <button matIconButton class="icon-edit" [matMenuTriggerFor]="addressMenu">
+            <mat-icon>more_vert</mat-icon>
+        </button>
+
+        <mat-menu #addressMenu="matMenu">
+            <button mat-menu-item (click)="editMenu()">
+                <span class="menu-edit">Edit</span>
+            </button>
+        </mat-menu>
+
+        <mat-card-header>
+            <mat-card-title class="user-title-address">
+                Address
+            </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content class="user-content-address">
+            @if (user$ | async; as user) {
+            <p>
+                {{ user.street }} <br>
+                {{ user.zipCode }} {{ user.city }}
+            </p>
+            }
+        </mat-card-content>
+
+    </mat-card-content>
+</mat-card>

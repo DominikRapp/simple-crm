@@ -1,0 +1,33 @@
+<mat-card>
+    <mat-card-content>
+        <mat-card-title>
+            <table class="user-table">
+                <tr>
+                    <th>Name</th>
+                    <th>E-Mail</th>
+                    <th>City</th>
+                </tr>
+
+                @for (user of users$ | async; track user.id) {
+                <tr class="user-row" [routerLink]="['/user', user.id]">
+                    <td>
+                        {{ user.firstName }} {{ user.lastName }}
+                    </td>
+
+                    <td>
+                        {{ user.email || '—' }}
+                    </td>
+
+                    <td>
+                        {{ user.city }}
+                    </td>
+                </tr>
+                }
+            </table>
+        </mat-card-title>
+    </mat-card-content>
+</mat-card>
+
+<button matFab class="add-user-btn" matTooltip="Add User" matTooltipPosition="above" (click)="openDialog()">
+    <mat-icon>add</mat-icon>
+</button>

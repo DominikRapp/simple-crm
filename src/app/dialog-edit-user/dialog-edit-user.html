@@ -1,0 +1,52 @@
+@if (loading) {
+<mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+<h2 mat-dialog-title class="dialog-title">
+    Edit User
+</h2>
+
+<mat-dialog-content class="dialog-content">
+    <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+            <mat-label>First Name</mat-label>
+
+            <input matInput [disabled]="loading" [(ngModel)]="user.firstName" placeholder="First Name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Last Name</mat-label>
+
+            <input matInput [disabled]="loading" [(ngModel)]="user.lastName" placeholder="Last Name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>E-Mail</mat-label>
+
+            <input matInput [disabled]="loading" [(ngModel)]="user.email" placeholder="E-Mail">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Birth Date</mat-label>
+
+            <input matInput [disabled]="loading" [(ngModel)]="birthDate" placeholder="Birth Date"
+                [matDatepicker]="picker">
+
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button matButton [disabled]="loading" (click)="closeDialog()">
+        Cancel
+    </button>
+
+    <button matButton [disabled]="loading" (click)="saveUser()">
+        Save
+    </button>
+</mat-dialog-actions>
