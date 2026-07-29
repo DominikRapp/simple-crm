@@ -1,59 +1,42 @@
-# SimpleCrm
+# Simple CRM
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
+Simple CRM ist eine Angular-Anwendung zur Verwaltung von Benutzern.
 
-## Development server
+Benutzer können erstellt, in einer Übersicht angezeigt und über eine eigene Detailseite bearbeitet werden. Die Daten werden in Google Cloud Firestore gespeichert und automatisch in der Benutzeroberfläche aktualisiert.
 
-To start a local development server, run:
+## Funktionen
 
-```bash
-ng serve
-```
+- Dashboard
+- Benutzerübersicht
+- Neue Benutzer erstellen
+- Benutzerdetails über `/user/:id` anzeigen
+- Name, E-Mail und Geburtsdatum bearbeiten
+- Adresse bearbeiten
+- Speicherung in Google Cloud Firestore
+- Automatische Aktualisierung der angezeigten Daten
+- Angular-Material-Dialoge, Cards und Menüs
+- Ladeanzeige während des Speicherns
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Verwendete Technologien
 
-## Code scaffolding
+- Angular 21
+- Angular Material
+- AngularFire
+- Firebase
+- Cloud Firestore
+- TypeScript
+- SCSS
+- RxJS
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Voraussetzungen
 
-```bash
-ng generate component component-name
-```
+Folgende Programme müssen installiert sein:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Node.js
+- npm
+- Angular CLI
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Angular CLI kann mit folgendem Befehl installiert werden:
 
 ```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+npm install -g @angular/cli
